@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
 
 class BookController extends Controller
@@ -67,6 +68,7 @@ class BookController extends Controller
 
     public function destroy(Book $book)
     {
+        Gate::authorize('delete', $book);
         $book->delete();
 
         return redirect()

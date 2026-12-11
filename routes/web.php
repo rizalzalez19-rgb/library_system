@@ -5,6 +5,7 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MemberController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -24,9 +25,14 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// Route buku dilindungi middleware auth
+// Fitur yang boleh diakses admin dan petugas (harus login)
 Route::middleware('auth')->group(function () {
     Route::resource('books', BookController::class);
+});
+
+// Fitur khusus admin: pengelolaan pengguna
+Route::middleware(['auth', 'can:manage-users'])->group(function () {
+    Route::resource('users', UserController::class)->only(['index']);
 });
 
 // Route lain tetap publik

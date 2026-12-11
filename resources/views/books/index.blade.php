@@ -34,12 +34,16 @@
                     <td>{{ $book->stock }}</td>
                     <td>
                         <a href="{{ route('books.show', $book) }}">Detail</a> |
-                        <a href="{{ route('books.edit', $book) }}">Edit</a> |
-                        <form action="{{ route('books.destroy', $book) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit">Hapus</button>
-                        </form>
+                        <a href="{{ route('books.edit', $book) }}">Edit</a>
+
+                        @can('delete', $book)
+                            |
+                            <form action="{{ route('books.destroy', $book) }}" method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit">Hapus</button>
+                            </form>
+                        @endcan
                     </td>
                 </tr>
             @endforeach
